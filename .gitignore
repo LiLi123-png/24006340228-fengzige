@@ -1,0 +1,28 @@
+# 依赖
+node_modules/
+
+# 环境变量（含数据库凭据）
+.env
+backend/.env
+
+# 日志与临时文件
+*.log
+backend/server.log
+npm-debug.log*
+.tmp_*
+.DS_Store
+Thumbs.db
+
+# 开发规格文档与临时产物
+.trae/
+.trae-html-share-packages/
+backend/.feng_plan_test*.json
+
+# 课程报告、实验指导书与临时说明文档（不随仓库上传）
+24006340228-冯子格-项目报告.docx
+24006340228-冯子格-项目报告.pdf
+高级网页设计I 三级项目实验指导书.docx
+高级网页设计I 三级项目报告2026.doc
+其他信息.txt
+项目说明.txt
+frontend/_evidence_tmp.html

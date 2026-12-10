@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- 姓名：冯子格 | 学号：24006340228 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>实时检测大屏 | 智能雷达汽车检测平台</title>
+  <link rel="stylesheet" href="./css/feng_main.css">
+  <link rel="stylesheet" href="./css/feng_pages.css">
+</head>
+<body>
+  <div class="feng_page">
+    <header class="feng_topbar">
+      <a class="feng_brand" href="index.html" aria-label="智能雷达汽车检测平台首页">
+        <span class="feng_brand_mark"><i class="iconfont icon-jiankong"></i></span>
+        <span class="feng_brand_text">
+          <strong>智能雷达汽车检测平台</strong>
+          <small>RADAR VEHICLE INSPECTION</small>
+        </span>
+      </a>
+      <span class="feng_topbar_spacer"></span>
+      <button class="feng_topbar_iconbtn" type="button" aria-label="刷新页面" title="刷新页面" onclick="location.reload()"><i class="iconfont icon-shuaxin"></i></button>
+      <span class="feng_topbar_clock" id="feng_clock"></span>
+      <a class="feng_topbar_user" href="profile.html" id="feng_topbar_user" aria-label="我的">冯</a>
+    </header>
+
+    <div class="feng_ticker">
+      <span class="feng_ticker_tag">实时</span>
+      <span class="feng_ticker_text">
+        毫米波雷达 · 24 GHz 连续波扫描 · 车辆驶入自动识别 · 车速 / 距离 / 角度 / 置信度实时回传 · 异常自动生成告警 ·
+        毫米波雷达 · 24 GHz 连续波扫描 · 车辆驶入自动识别 · 车速 / 距离 / 角度 / 置信度实时回传 · 异常自动生成告警 ·
+      </span>
+    </div>
+
+    <main class="feng_monitor">
+      <!-- 左侧：今日概览 + 设备状态 -->
+      <section class="feng_monitor_col">
+        <div class="feng_stat_grid" aria-label="今日检测概览">
+          <div class="feng_stat_tile">
+            <div class="feng_stat_label">今日检测</div>
+            <div class="feng_stat_value" id="feng_stat_today">--<small>辆</small></div>
+          </div>
+          <div class="feng_stat_tile">
+            <div class="feng_stat_label">异常车辆</div>
+            <div class="feng_stat_value is_warn" id="feng_stat_abnormal">--<small>辆</small></div>
+          </div>
+          <div class="feng_stat_tile">
+            <div class="feng_stat_label">在线设备</div>
+            <div class="feng_stat_value" id="feng_stat_online">--<small>台</small></div>
+          </div>
+          <div class="feng_stat_tile">
+            <div class="feng_stat_label">待处理告警</div>
+            <div class="feng_stat_value is_danger" id="feng_stat_pending">--<small>条</small></div>
+          </div>
+        </div>
+
+        <div class="feng_panel feng_device_panel" style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+          <div class="feng_panel_head">
+            <h2 class="feng_panel_title">雷达设备</h2>
+            <a class="feng_panel_sub" href="devices.html">全部 ›</a>
+          </div>
+          <div class="feng_device_mini feng_scroll_thin" id="feng_device_mini"></div>
+        </div>
+      </section>
+
+      <!-- 中间：雷达扫描 + 实时指标 -->
+      <section class="feng_monitor_col">
+        <div class="feng_panel feng_radar_panel">
+          <div class="feng_panel_head">
+            <h2 class="feng_panel_title">实时雷达扫描</h2>
+            <span class="feng_panel_sub" id="feng_radar_device">等待设备…</span>
+          </div>
+          <div class="feng_radar_stage" id="feng_radar_stage">
+            <canvas id="feng_radar_canvas"></canvas>
+            <div class="feng_radar_hud" aria-hidden="true">
+              <span class="is_tl">RANGE 40.00 m</span>
+              <span class="is_tr">24 GHz CW</span>
+              <span class="is_bl">AZIMUTH -75° / +75°</span>
+              <span class="is_br" id="feng_radar_state">SCANNING…</span>
+            </div>
+          </div>
+          <div class="feng_metric_grid">
+            <div class="feng_metric">
+              <span class="feng_metric_label">车牌识别</span>
+              <span class="feng_metric_value feng_metric_plate" id="feng_metric_plate">等待驶入</span>
+            </div>
+            <div class="feng_metric">
+              <span class="feng_metric_label">车速</span>
+              <span class="feng_metric_value" id="feng_metric_speed">--<em>km/h</em></span>
+            </div>
+            <div class="feng_metric">
+              <span class="feng_metric_label">距离</span>
+              <span class="feng_metric_value" id="feng_metric_distance">--<em>m</em></span>
+            </div>
+            <div class="feng_metric">
+              <span class="feng_metric_label">角度</span>
+              <span class="feng_metric_value" id="feng_metric_angle">--<em>°</em></span>
+            </div>
+            <div class="feng_metric">
+              <span class="feng_metric_label">置信度</span>
+              <span class="feng_metric_value" id="feng_metric_confidence">--<em>%</em></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：回波波形 + 实时流水 -->
+      <section class="feng_monitor_col feng_monitor_col_right">
+        <div class="feng_panel feng_wave_panel">
+          <div class="feng_panel_head">
+            <h2 class="feng_panel_title">雷达回波</h2>
+            <span class="feng_panel_sub">RSSI dBm</span>
+          </div>
+          <div class="feng_wave_body">
+            <canvas id="feng_wave_canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="feng_panel feng_feed_panel">
+          <div class="feng_panel_head">
+            <h2 class="feng_panel_title">实时流水</h2>
+            <a class="feng_panel_sub" href="records.html">检测记录 ›</a>
+          </div>
+          <div class="feng_feed_list feng_scroll_thin" id="feng_live_feed"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./js/feng_common.js"></script>
+  <script src="./js/feng_home.js"></script>
+</body>
+</html>

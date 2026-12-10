@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- 姓名：冯子格 | 学号：24006340228 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>告警中心 | 智能雷达汽车检测平台</title>
+  <link rel="stylesheet" href="./css/feng_main.css">
+  <link rel="stylesheet" href="./css/feng_pages.css">
+</head>
+<body>
+  <div class="feng_page">
+    <header class="feng_topbar">
+      <a class="feng_brand" href="index.html" aria-label="返回监控大屏">
+        <span class="feng_brand_mark"><i class="iconfont icon-jiankong"></i></span>
+        <span class="feng_brand_text">
+          <strong>智能雷达汽车检测平台</strong>
+          <small>ALERT CENTER</small>
+        </span>
+      </a>
+      <span class="feng_topbar_spacer"></span>
+      <button class="feng_topbar_iconbtn" type="button" aria-label="刷新页面" title="刷新页面" onclick="location.reload()"><i class="iconfont icon-shuaxin"></i></button>
+      <span class="feng_topbar_clock" id="feng_clock"></span>
+      <a class="feng_topbar_user" href="profile.html" aria-label="我的">冯</a>
+    </header>
+
+    <main class="feng_container">
+      <div class="feng_page_head">
+        <div>
+          <h1>告警中心</h1>
+          <p>超速、车型超限、设备离线与数据异常告警</p>
+        </div>
+        <div class="feng_page_head_actions">
+          <a class="feng_btn feng_btn_ghost" href="index.html"><i class="iconfont icon-fanhui"></i>返回监控</a>
+        </div>
+      </div>
+
+      <div class="feng_alert_stats">
+        <div class="feng_alert_stat"><span>告警总数</span><b id="feng_alert_total">--</b></div>
+        <div class="feng_alert_stat is_danger"><span>待处理</span><b id="feng_alert_pending">--</b></div>
+        <div class="feng_alert_stat is_danger"><span>高危待处理</span><b id="feng_alert_high">--</b></div>
+        <div class="feng_alert_stat"><span>已处理</span><b id="feng_alert_handled">--</b></div>
+      </div>
+
+      <form class="feng_filters" id="feng_alert_filter">
+        <div class="feng_field">
+          <label for="feng_alert_kw">关键词 / 车牌</label>
+          <input class="feng_input" id="feng_alert_kw" type="search" placeholder="告警编号、类型或车牌" autocomplete="off">
+        </div>
+        <div class="feng_field">
+          <label for="feng_alert_level">告警等级</label>
+          <select class="feng_select" id="feng_alert_level">
+            <option value="">全部等级</option>
+            <option value="high">高危</option>
+            <option value="medium">中危</option>
+            <option value="low">低危</option>
+          </select>
+        </div>
+        <div class="feng_field">
+          <label for="feng_alert_status">处理状态</label>
+          <select class="feng_select" id="feng_alert_status">
+            <option value="">全部状态</option>
+            <option value="pending">待处理</option>
+            <option value="handled">已处理</option>
+          </select>
+        </div>
+        <div class="feng_field">
+          <label>&nbsp;</label>
+          <div class="feng_filter_actions">
+            <button class="feng_btn feng_btn_primary" type="submit"><i class="iconfont icon-shaixuan"></i>筛选</button>
+            <button class="feng_btn feng_btn_ghost" type="button" id="feng_alert_reset">重置</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="feng_alert_list" id="feng_alert_list">
+        <div class="feng_empty">加载中…</div>
+      </div>
+
+      <div id="feng_alert_pager"></div>
+    </main>
+  </div>
+
+  <script src="./js/feng_common.js"></script>
+  <script src="./js/feng_alerts.js"></script>
+</body>
+</html>

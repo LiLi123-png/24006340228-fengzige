@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- 姓名：冯子格 | 学号：24006340228 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>登录 | 智能雷达汽车检测平台</title>
+  <link rel="stylesheet" href="./css/feng_main.css">
+  <link rel="stylesheet" href="./css/feng_pages.css">
+</head>
+<body>
+  <main class="feng_auth_page">
+    <section class="feng_auth_card">
+      <div class="feng_auth_brand">
+        <span class="feng_brand_mark"><i class="iconfont icon-jiankong"></i></span>
+        <div>
+          <h1>登录平台</h1>
+          <p>RADAR VEHICLE INSPECTION</p>
+        </div>
+      </div>
+
+      <form class="feng_auth_form" id="feng_login_form" autocomplete="on">
+        <div class="feng_field">
+          <label for="feng_login_username">用户名</label>
+          <input class="feng_input" id="feng_login_username" name="username" type="text"
+            placeholder="请输入用户名" autocomplete="username" required>
+        </div>
+        <div class="feng_field">
+          <label for="feng_login_password">密码</label>
+          <input class="feng_input" id="feng_login_password" name="password" type="password"
+            placeholder="请输入密码" autocomplete="current-password" required>
+        </div>
+        <button class="feng_btn feng_btn_primary" type="submit" id="feng_login_submit">登录</button>
+      </form>
+
+      <div class="feng_auth_foot">
+        <span>还没有账号？<a href="register.html">立即注册</a></span>
+        <a href="index.html"><i class="iconfont icon-fanhui"></i>返回监控</a>
+      </div>
+
+      <div class="feng_auth_tip">
+        演示账号：管理员 fengzige / 123456，普通用户 operator_lin / 123456。<br>
+        管理员登录后可在「我的」页面进入后台管理。
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/feng_common.js"></script>
+  <script src="./js/feng_login.js"></script>
+</body>
+</html>

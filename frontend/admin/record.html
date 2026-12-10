@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- 姓名：冯子格 | 学号：24006340228 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>检测记录管理 | 雷达检测后台</title>
+  <link rel="stylesheet" href="../css/feng_main.css">
+  <link rel="stylesheet" href="../css/feng_pages.css">
+  <link rel="stylesheet" href="../css/feng_admin.css">
+</head>
+<body class="feng_admin_body">
+  <div class="feng_admin_layout">
+    <aside id="feng_admin_sidebar"></aside>
+    <div class="feng_admin_main">
+      <header id="feng_admin_topbar"></header>
+      <main class="feng_admin_content">
+        <div class="feng_admin_page_head">
+          <div>
+            <h1>检测记录管理</h1>
+            <p>查询全部车辆检测记录，支持新增、编辑与删除异常或无效记录</p>
+          </div>
+          <div class="feng_page_head_actions">
+            <button class="feng_btn feng_btn_primary" type="button" id="feng_admin_record_add">新增记录</button>
+            <a class="feng_btn feng_btn_ghost" href="../records.html">前台记录页</a>
+          </div>
+        </div>
+
+        <form class="feng_admin_filters" id="feng_admin_record_filter">
+          <div class="feng_field">
+            <label>车牌 / 记录编号</label>
+            <input class="feng_input" id="feng_admin_record_kw" type="search" placeholder="如 京A8K2F9">
+          </div>
+          <div class="feng_field">
+            <label>检测结果</label>
+            <select class="feng_select" id="feng_admin_record_result">
+              <option value="">全部结果</option>
+              <option value="normal">正常</option>
+              <option value="speeding">超速</option>
+              <option value="oversize">车型超限</option>
+              <option value="abnormal">数据异常</option>
+            </select>
+          </div>
+          <div class="feng_field">
+            <label>雷达设备</label>
+            <select class="feng_select" id="feng_admin_record_device">
+              <option value="">全部设备</option>
+            </select>
+          </div>
+          <div class="feng_field">
+            <label>开始日期</label>
+            <input class="feng_input" id="feng_admin_record_start" type="date">
+          </div>
+          <div class="feng_field">
+            <label>结束日期</label>
+            <input class="feng_input" id="feng_admin_record_end" type="date">
+          </div>
+          <div class="feng_field">
+            <label>&nbsp;</label>
+            <div class="feng_filter_actions">
+              <button class="feng_btn feng_btn_primary" type="submit"><i class="iconfont icon-shaixuan"></i>筛选</button>
+              <button class="feng_btn feng_btn_ghost" type="button" id="feng_admin_record_reset">重置</button>
+            </div>
+          </div>
+        </form>
+
+        <section class="feng_admin_panel">
+          <div class="feng_admin_panel_head"><h3>检测记录</h3><span id="feng_admin_record_note">共 0 条</span></div>
+          <div class="feng_admin_table_wrap">
+            <table class="feng_admin_table">
+              <thead>
+                <tr><th>记录编号</th><th>车牌</th><th>车型</th><th>检测设备</th><th>车速</th>
+                  <th>距离 / 角度</th><th>置信度</th><th>结果</th><th>检测时间</th><th class="is_actions">操作</th></tr>
+              </thead>
+              <tbody id="feng_admin_record_rows">
+                <tr><td colspan="10" class="feng_empty">加载中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="padding:12px 16px;">
+            <div id="feng_admin_record_pager"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/feng_common.js"></script>
+  <script src="../js/feng_admin_common.js"></script>
+  <script src="../js/feng_admin_record.js"></script>
+</body>
+</html>

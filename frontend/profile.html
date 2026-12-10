@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- 姓名：冯子格 | 学号：24006340228 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>我的 | 智能雷达汽车检测平台</title>
+  <link rel="stylesheet" href="./css/feng_main.css">
+  <link rel="stylesheet" href="./css/feng_pages.css">
+</head>
+<body>
+  <div class="feng_page">
+    <header class="feng_topbar">
+      <a class="feng_brand" href="index.html" aria-label="返回监控大屏">
+        <span class="feng_brand_mark"><i class="iconfont icon-jiankong"></i></span>
+        <span class="feng_brand_text">
+          <strong>智能雷达汽车检测平台</strong>
+          <small>MY ACCOUNT</small>
+        </span>
+      </a>
+      <span class="feng_topbar_spacer"></span>
+      <button class="feng_topbar_iconbtn" type="button" aria-label="刷新页面" title="刷新页面" onclick="location.reload()"><i class="iconfont icon-shuaxin"></i></button>
+      <span class="feng_topbar_clock" id="feng_clock"></span>
+      <a class="feng_topbar_user" href="profile.html" aria-label="我的">冯</a>
+    </header>
+
+    <main class="feng_container">
+      <div class="feng_page_head">
+        <div>
+          <h1>我的</h1>
+          <p>账号信息、平台数据与后台管理入口</p>
+        </div>
+        <div class="feng_page_head_actions">
+          <a class="feng_btn feng_btn_ghost" href="index.html"><i class="iconfont icon-fanhui"></i>返回监控</a>
+        </div>
+      </div>
+
+      <div class="feng_profile_grid">
+        <section class="feng_profile_card" id="feng_profile_card">
+          <div class="feng_profile_avatar" id="feng_profile_avatar">访</div>
+          <h2 id="feng_profile_name">未登录</h2>
+          <p id="feng_profile_desc">登录后可查看账号信息与管理员入口</p>
+          <div class="feng_profile_actions" id="feng_profile_actions">
+            <a class="feng_btn feng_btn_primary" href="login.html">登录</a>
+            <a class="feng_btn feng_btn_ghost" href="register.html">注册</a>
+          </div>
+        </section>
+
+        <section class="feng_panel">
+          <div class="feng_panel_head">
+            <h2 class="feng_panel_title">平台概览</h2>
+            <span class="feng_panel_sub" id="feng_profile_update">实时</span>
+          </div>
+          <div class="feng_stat_grid" style="padding:14px;">
+            <div class="feng_stat_tile"><div class="feng_stat_label">今日检测</div>
+              <div class="feng_stat_value" id="feng_profile_today">--<small>辆</small></div></div>
+            <div class="feng_stat_tile"><div class="feng_stat_label">异常车辆</div>
+              <div class="feng_stat_value is_warn" id="feng_profile_abnormal">--<small>辆</small></div></div>
+            <div class="feng_stat_tile"><div class="feng_stat_label">在线设备</div>
+              <div class="feng_stat_value" id="feng_profile_online">--<small>台</small></div></div>
+            <div class="feng_stat_tile"><div class="feng_stat_label">待处理告警</div>
+              <div class="feng_stat_value is_danger" id="feng_profile_pending">--<small>条</small></div></div>
+          </div>
+          <div class="feng_link_list">
+            <a class="feng_link_item" href="records.html"><span>检测记录</span><small>查询与筛选全部驶入记录 ›</small></a>
+            <a class="feng_link_item" href="devices.html"><span>雷达设备</span><small>在线状态与参数配置 ›</small></a>
+            <a class="feng_link_item" href="alerts.html"><span>告警中心</span><small>处理超速与设备异常告警 ›</small></a>
+            <a class="feng_link_item" href="admin/login.html" id="feng_profile_admin_link" style="display:none;">
+              <span>后台管理</span><small>仪表盘、设备、记录与告警管理 ›</small></a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/feng_common.js"></script>
+  <script src="./js/feng_profile.js"></script>
+</body>
+</html>

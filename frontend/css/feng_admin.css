@@ -1,0 +1,580 @@
+/**
+ * 姓名：冯子格 | 学号：24006340228 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：后台管理样式（侧边导航、统计卡片、表格、弹窗）
+ */
+
+body.feng_admin_body {
+  background:
+    radial-gradient(900px 480px at 100% 0%, rgba(56, 189, 248, 0.12), transparent 60%),
+    var(--feng-bg);
+}
+
+.feng_admin_layout {
+  display: flex;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+.feng_admin_sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 60;
+  width: 224px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 14px;
+  background: rgba(4, 14, 27, 0.95);
+  border-right: 1px solid var(--feng-line);
+  backdrop-filter: blur(14px);
+}
+
+.feng_admin_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px;
+}
+
+.feng_admin_brand_mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #03121f;
+  background: linear-gradient(145deg, var(--feng-cyan), var(--feng-blue));
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.4);
+  font-weight: 800;
+}
+
+.feng_admin_brand_text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.feng_admin_brand_text strong {
+  font-size: 13px;
+}
+
+.feng_admin_brand_text small {
+  font-size: 10px;
+  color: var(--feng-cyan);
+  letter-spacing: 0.12em;
+}
+
+.feng_admin_nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.feng_admin_nav_item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--feng-muted);
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.feng_admin_nav_item svg,
+.feng_admin_nav_item .iconfont {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  font-size: 18px;
+  line-height: 1;
+  text-align: center;
+}
+
+.feng_admin_nav_item:hover {
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--feng-text);
+}
+
+.feng_admin_nav_item.is_active {
+  color: var(--feng-cyan);
+  background: rgba(34, 211, 238, 0.12);
+  box-shadow: inset 2px 0 0 var(--feng-cyan);
+}
+
+.feng_admin_sidebar_foot {
+  padding: 12px 8px 0;
+  border-top: 1px solid var(--feng-line);
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--feng-muted);
+}
+
+.feng_admin_main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 224px;
+  display: flex;
+  flex-direction: column;
+}
+
+.feng_admin_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 clamp(14px, 2vw, 26px);
+  border-bottom: 1px solid var(--feng-line);
+  background: rgba(4, 11, 23, 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.feng_admin_topbar h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+}
+
+.feng_admin_topbar_spacer {
+  flex: 1;
+}
+
+.feng_admin_user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--feng-muted);
+}
+
+.feng_admin_avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #04121f;
+  background: linear-gradient(145deg, var(--feng-cyan), var(--feng-blue));
+  font-weight: 700;
+}
+
+.feng_admin_content {
+  flex: 1;
+  padding: clamp(14px, 2vw, 26px);
+}
+
+.feng_admin_page_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.feng_admin_page_head h1 {
+  margin: 0 0 5px;
+  font-size: clamp(19px, 2vw, 24px);
+}
+
+.feng_admin_page_head p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--feng-muted);
+}
+
+.feng_admin_stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.feng_admin_stat {
+  padding: 15px 16px;
+  border-radius: 13px;
+  border: 1px solid var(--feng-line);
+  background: var(--feng-panel);
+}
+
+.feng_admin_stat span {
+  font-size: 11px;
+  color: var(--feng-muted);
+  letter-spacing: 0.06em;
+}
+
+.feng_admin_stat b {
+  display: block;
+  margin-top: 8px;
+  font-family: "Consolas", monospace;
+  font-size: 26px;
+  color: var(--feng-cyan);
+}
+
+.feng_admin_stat.is_warn b {
+  color: var(--feng-amber);
+}
+
+.feng_admin_stat.is_danger b {
+  color: var(--feng-red);
+}
+
+.feng_admin_grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.feng_admin_grid2 + .feng_admin_grid2 {
+  margin-top: 16px;
+}
+
+.feng_admin_panel {
+  border: 1px solid var(--feng-line);
+  border-radius: var(--feng-radius);
+  background: var(--feng-panel);
+  overflow: hidden;
+}
+
+.feng_admin_panel_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--feng-line);
+}
+
+.feng_admin_panel_head h3 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.feng_admin_panel_head span {
+  font-size: 11px;
+  color: var(--feng-muted);
+}
+
+.feng_admin_panel_body {
+  padding: 14px 16px;
+}
+
+/* 趋势柱状图 */
+.feng_admin_bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 170px;
+  padding: 8px 4px 0;
+}
+
+.feng_admin_bar_item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.feng_admin_bar_count {
+  font-family: "Consolas", monospace;
+  font-size: 11px;
+  color: var(--feng-cyan);
+}
+
+.feng_admin_bar {
+  width: 100%;
+  max-width: 38px;
+  min-height: 4px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, var(--feng-cyan), rgba(56, 189, 248, 0.2));
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.3);
+}
+
+.feng_admin_bar_item small {
+  font-size: 10px;
+  color: var(--feng-muted);
+  white-space: nowrap;
+}
+
+/* 横向占比条 */
+.feng_admin_ratio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feng_admin_ratio_item {
+  font-size: 12px;
+}
+
+.feng_admin_ratio_top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+  color: var(--feng-muted);
+}
+
+.feng_admin_ratio_top b {
+  color: var(--feng-text);
+  font-weight: 500;
+}
+
+.feng_admin_ratio_track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.1);
+  overflow: hidden;
+}
+
+.feng_admin_ratio_fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--feng-cyan), var(--feng-blue));
+}
+
+/* 表格 */
+.feng_admin_table_wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.feng_admin_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 720px;
+}
+
+.feng_admin_table th,
+.feng_admin_table td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+  white-space: nowrap;
+}
+
+.feng_admin_table th {
+  font-size: 11px;
+  color: var(--feng-muted);
+  letter-spacing: 0.06em;
+  background: rgba(3, 13, 25, 0.5);
+  font-weight: 500;
+}
+
+.feng_admin_table tr:last-child td {
+  border-bottom: none;
+}
+
+.feng_admin_table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.feng_admin_table .is_actions {
+  text-align: right;
+}
+
+.feng_admin_actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+/* 筛选 */
+.feng_admin_filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
+  border: 1px solid var(--feng-line);
+  border-radius: var(--feng-radius);
+  background: var(--feng-panel);
+}
+
+/* 弹窗 */
+.feng_admin_modal_open {
+  overflow: hidden;
+}
+
+.feng_admin_modal_mask {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(2, 8, 16, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.feng_admin_modal {
+  width: min(520px, 100%);
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid var(--feng-line-strong);
+  background: #071a2e;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.feng_admin_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--feng-line);
+}
+
+.feng_admin_modal_head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.feng_admin_modal_close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--feng-line);
+  background: transparent;
+  color: var(--feng-muted);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.feng_admin_modal_body {
+  padding: 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.feng_admin_modal_foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 13px 18px;
+  border-top: 1px solid var(--feng-line);
+}
+
+/* 后台登录 */
+.feng_admin_login_page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px 16px;
+}
+
+.feng_admin_login_card {
+  width: min(400px, 100%);
+  padding: clamp(22px, 4vw, 32px);
+  border-radius: 18px;
+  border: 1px solid var(--feng-line-strong);
+  background: rgba(6, 22, 40, 0.92);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.feng_admin_login_card h1 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+
+.feng_admin_login_card p {
+  margin: 0 0 20px;
+  font-size: 11px;
+  color: var(--feng-cyan);
+  letter-spacing: 0.14em;
+}
+
+.feng_admin_login_form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* 响应式 */
+@media (max-width: 1100px) {
+  .feng_admin_stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feng_admin_grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .feng_admin_sidebar {
+    position: static;
+    width: 100%;
+    padding: 12px;
+    gap: 10px;
+    border-right: none;
+    border-bottom: 1px solid var(--feng-line);
+  }
+
+  .feng_admin_layout {
+    flex-direction: column;
+  }
+
+  .feng_admin_main {
+    margin-left: 0;
+  }
+
+  .feng_admin_nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  .feng_admin_nav_item {
+    white-space: nowrap;
+    padding: 8px 11px;
+  }
+
+  .feng_admin_nav_item.is_active {
+    box-shadow: inset 0 -2px 0 var(--feng-cyan);
+  }
+
+  .feng_admin_sidebar_foot {
+    display: none;
+  }
+
+  .feng_admin_brand_text small {
+    display: none;
+  }
+
+  .feng_admin_topbar {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .feng_admin_stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .feng_admin_stat b {
+    font-size: 21px;
+  }
+
+  .feng_admin_content {
+    padding: 12px;
+  }
+}

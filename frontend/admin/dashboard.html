@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- 姓名：冯子格 | 学号：24006340228 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>数据仪表盘 | 雷达检测后台</title>
+  <link rel="stylesheet" href="../css/feng_main.css">
+  <link rel="stylesheet" href="../css/feng_pages.css">
+  <link rel="stylesheet" href="../css/feng_admin.css">
+</head>
+<body class="feng_admin_body">
+  <div class="feng_admin_layout">
+    <aside id="feng_admin_sidebar"></aside>
+    <div class="feng_admin_main">
+      <header id="feng_admin_topbar"></header>
+      <main class="feng_admin_content">
+        <div class="feng_admin_page_head">
+          <div>
+            <h1>数据仪表盘</h1>
+            <p>设备在线情况、检测趋势与告警概览</p>
+          </div>
+          <div class="feng_page_head_actions">
+            <a class="feng_btn feng_btn_ghost" href="../index.html">前台监控大屏</a>
+          </div>
+        </div>
+
+        <div class="feng_admin_stats">
+          <div class="feng_admin_stat"><span>今日检测</span><b id="feng_admin_today">--</b></div>
+          <div class="feng_admin_stat"><span>累计检测</span><b id="feng_admin_total">--</b></div>
+          <div class="feng_admin_stat"><span>在线设备</span><b id="feng_admin_online">--</b></div>
+          <div class="feng_admin_stat is_danger"><span>待处理告警</span><b id="feng_admin_pending">--</b></div>
+        </div>
+
+        <div class="feng_admin_grid2">
+          <section class="feng_admin_panel">
+            <div class="feng_admin_panel_head"><h3>近 7 天检测趋势</h3><span id="feng_admin_trend_note">按日统计</span></div>
+            <div class="feng_admin_panel_body">
+              <div class="feng_admin_bars" id="feng_admin_trend"></div>
+            </div>
+          </section>
+
+          <section class="feng_admin_panel">
+            <div class="feng_admin_panel_head"><h3>车型分布</h3><span id="feng_admin_types_note">全部记录</span></div>
+            <div class="feng_admin_panel_body">
+              <div class="feng_admin_ratio" id="feng_admin_types"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="feng_admin_grid2">
+          <section class="feng_admin_panel">
+            <div class="feng_admin_panel_head"><h3>设备状态</h3><a class="feng_panel_sub" href="device.html">设备管理 ›</a></div>
+            <div class="feng_admin_table_wrap">
+              <table class="feng_admin_table">
+                <thead><tr><th>设备</th><th>安装位置</th><th>状态</th><th>今日</th><th>累计</th><th>待处理</th></tr></thead>
+                <tbody id="feng_admin_device_rows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="feng_admin_panel">
+            <div class="feng_admin_panel_head"><h3>最新告警</h3><a class="feng_panel_sub" href="alert.html">告警管理 ›</a></div>
+            <div class="feng_link_list" id="feng_admin_recent_alerts"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/feng_common.js"></script>
+  <script src="../js/feng_admin_common.js"></script>
+  <script src="../js/feng_admin_dashboard.js"></script>
+</body>
+</html>

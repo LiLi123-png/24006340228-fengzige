@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- 姓名：冯子格 | 学号：24006340228 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>后台登录 | 智能雷达汽车检测平台</title>
+  <link rel="stylesheet" href="../css/feng_main.css">
+  <link rel="stylesheet" href="../css/feng_pages.css">
+  <link rel="stylesheet" href="../css/feng_admin.css">
+</head>
+<body class="feng_admin_body">
+  <main class="feng_admin_login_page">
+    <section class="feng_admin_login_card">
+      <div class="feng_auth_brand">
+        <span class="feng_brand_mark"><i class="iconfont icon-jiankong"></i></span>
+        <div>
+          <h1>后台管理登录</h1>
+          <p>RADAR ADMIN CONSOLE</p>
+        </div>
+      </div>
+
+      <form class="feng_admin_login_form" id="feng_admin_login_form">
+        <div class="feng_field">
+          <label for="feng_admin_username">管理员账号</label>
+          <input class="feng_input" id="feng_admin_username" name="username" type="text"
+            placeholder="请输入管理员用户名" autocomplete="username" required>
+        </div>
+        <div class="feng_field">
+          <label for="feng_admin_password">密码</label>
+          <input class="feng_input" id="feng_admin_password" name="password" type="password"
+            placeholder="请输入密码" autocomplete="current-password" required>
+        </div>
+        <button class="feng_btn feng_btn_primary" type="submit" id="feng_admin_login_submit">进入后台</button>
+      </form>
+
+      <div class="feng_auth_foot">
+        <a href="../index.html"><i class="iconfont icon-fanhui"></i>返回前台监控</a>
+        <a href="../profile.html">个人中心</a>
+      </div>
+
+      <div class="feng_auth_tip">
+        仅管理员账号可进入后台。演示账号：fengzige / 123456。
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/feng_common.js"></script>
+  <script src="../js/feng_admin_login.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- 姓名：冯子格 | 学号：24006340228 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>雷达设备 | 智能雷达汽车检测平台</title>
+  <link rel="stylesheet" href="./css/feng_main.css">
+  <link rel="stylesheet" href="./css/feng_pages.css">
+</head>
+<body>
+  <div class="feng_page">
+    <header class="feng_topbar">
+      <a class="feng_brand" href="index.html" aria-label="返回监控大屏">
+        <span class="feng_brand_mark"><i class="iconfont icon-jiankong"></i></span>
+        <span class="feng_brand_text">
+          <strong>智能雷达汽车检测平台</strong>
+          <small>RADAR DEVICES</small>
+        </span>
+      </a>
+      <span class="feng_topbar_spacer"></span>
+      <button class="feng_topbar_iconbtn" type="button" aria-label="刷新页面" title="刷新页面" onclick="location.reload()"><i class="iconfont icon-shuaxin"></i></button>
+      <span class="feng_topbar_clock" id="feng_clock"></span>
+      <a class="feng_topbar_user" href="profile.html" aria-label="我的">冯</a>
+    </header>
+
+    <main class="feng_container">
+      <div class="feng_page_head">
+        <div>
+          <h1>雷达设备</h1>
+          <p>设备在线状态、安装位置、量程与今日检测量</p>
+        </div>
+        <div class="feng_page_head_actions">
+          <a class="feng_btn feng_btn_ghost" href="index.html"><i class="iconfont icon-fanhui"></i>返回监控</a>
+        </div>
+      </div>
+
+      <div class="feng_device_grid" id="feng_device_grid">
+        <div class="feng_empty" style="grid-column:1/-1;">加载中…</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/feng_common.js"></script>
+  <script src="./js/feng_devices.js"></script>
+</body>
+</html>

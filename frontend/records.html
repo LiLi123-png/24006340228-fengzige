@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- 姓名：冯子格 | 学号：24006340228 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>检测记录 | 智能雷达汽车检测平台</title>
+  <link rel="stylesheet" href="./css/feng_main.css">
+  <link rel="stylesheet" href="./css/feng_pages.css">
+</head>
+<body>
+  <div class="feng_page">
+    <header class="feng_topbar">
+      <a class="feng_brand" href="index.html" aria-label="返回监控大屏">
+        <span class="feng_brand_mark"><i class="iconfont icon-jiankong"></i></span>
+        <span class="feng_brand_text">
+          <strong>智能雷达汽车检测平台</strong>
+          <small>DETECTION RECORDS</small>
+        </span>
+      </a>
+      <span class="feng_topbar_spacer"></span>
+      <button class="feng_topbar_iconbtn" type="button" aria-label="刷新页面" title="刷新页面" onclick="location.reload()"><i class="iconfont icon-shuaxin"></i></button>
+      <span class="feng_topbar_clock" id="feng_clock"></span>
+      <a class="feng_topbar_user" href="profile.html" aria-label="我的">冯</a>
+    </header>
+
+    <main class="feng_container">
+      <div class="feng_page_head">
+        <div>
+          <h1>检测记录</h1>
+          <p>车辆驶入记录 · 支持车牌、检测结果、设备与日期区间筛选</p>
+        </div>
+        <div class="feng_page_head_actions">
+          <a class="feng_btn feng_btn_ghost" href="index.html"><i class="iconfont icon-fanhui"></i>返回监控</a>
+        </div>
+      </div>
+
+      <form class="feng_filters" id="feng_record_filter">
+        <div class="feng_field">
+          <label for="feng_record_kw">车牌 / 记录编号</label>
+          <input class="feng_input" id="feng_record_kw" type="search" placeholder="如 京A8K2F9" autocomplete="off">
+        </div>
+        <div class="feng_field">
+          <label for="feng_record_result">检测结果</label>
+          <select class="feng_select" id="feng_record_result">
+            <option value="">全部结果</option>
+            <option value="normal">正常</option>
+            <option value="speeding">超速</option>
+            <option value="oversize">车型超限</option>
+            <option value="abnormal">数据异常</option>
+          </select>
+        </div>
+        <div class="feng_field">
+          <label for="feng_record_device">雷达设备</label>
+          <select class="feng_select" id="feng_record_device">
+            <option value="">全部设备</option>
+          </select>
+        </div>
+        <div class="feng_field">
+          <label for="feng_record_start">开始日期</label>
+          <input class="feng_input" id="feng_record_start" type="date">
+        </div>
+        <div class="feng_field">
+          <label for="feng_record_end">结束日期</label>
+          <input class="feng_input" id="feng_record_end" type="date">
+        </div>
+        <div class="feng_field">
+          <label>&nbsp;</label>
+          <div class="feng_filter_actions">
+            <button class="feng_btn feng_btn_primary" type="submit"><i class="iconfont icon-shaixuan"></i>筛选</button>
+            <button class="feng_btn feng_btn_ghost" type="button" id="feng_record_reset">重置</button>
+          </div>
+        </div>
+      </form>
+
+      <section class="feng_rows" aria-label="检测记录列表">
+        <div class="feng_row_head">
+          <span>车牌号</span><span>车型</span><span>检测设备</span><span>车速</span>
+          <span>距离 / 角度</span><span>结果</span><span>检测时间</span><span style="text-align:right;">操作</span>
+        </div>
+        <div id="feng_record_list"></div>
+      </section>
+
+      <div id="feng_record_pager"></div>
+    </main>
+  </div>
+
+  <script src="./js/feng_common.js"></script>
+  <script src="./js/feng_records.js"></script>
+</body>
+</html>
